@@ -9,6 +9,10 @@ The engine is Espressif's [esp32-quake](https://github.com/espressif/esp32-quake
 as an unchanged git submodule. This repository adds the badge's platform layer
 in `components/quake/port/`.
 
+Status: version 0.1.0 plays on a Tanmatsu, 26.8 fps in `timedemo demo1`.
+In the app repository through
+[pull request #252](https://github.com/Nicolai-Electronics/app-repository/pull/252).
+
 ## Game data
 
 Bring your own: the app has no game data. On the SD card, in the folder
