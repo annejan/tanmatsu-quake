@@ -1,0 +1,34 @@
+# The engine keeps some large tables in static arrays (the edge and span
+# lists of the renderer, the sound channels, the client's entities). Internal
+# SRAM is better used for the port's own buffers, so the .bss of the engine
+# goes to PSRAM. Needs CONFIG_SPIRAM_ALLOW_BSS_SEG_EXTERNAL_MEMORY=y.
+#
+# ESP-IDF's own extram_bss scheme lives in esp_wifi's linker.lf, which is only
+# part of the build when Wi-Fi is, so this component brings its own.
+#
+# The port's own files keep their static data in internal RAM: the sound
+# ring, the palette and the display state are used all the time, and from
+# other tasks. A name here is the name of a source file without its ending.
+
+[scheme:q_extram_bss]
+entries:
+    bss -> extern_ram
+    common -> extern_ram
+
+[mapping:quake]
+archive: libquake.a
+entries:
+    if ESP_ALLOW_BSS_SEG_EXTERNAL_MEMORY = y:
+        * (q_extram_bss)
+        audio (default)
+        cd_ogg (default)
+        crashlog (default)
+        display (default)
+        q_cd (default)
+        q_input (default)
+        q_snd (default)
+        q_sys (default)
+        q_tanmatsu (default)
+        q_vid (default)
+        sdlog (default)
+        usb_mouse (default)

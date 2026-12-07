@@ -1,0 +1,3 @@
+[submodule "components/quake/esp32-quake"]
+	path = components/quake/esp32-quake
+	url = https://github.com/espressif/esp32-quake.git
