@@ -4,6 +4,7 @@ version = 1
 # version 2 or later. The port is under the GPL version 3 or later, and so is
 # the app as a whole. The root LICENSE file explains this and has the text.
 # Source files carry their own SPDX headers; this file covers the rest.
+# port-kit is another repository, with a REUSE.toml of its own.
 #
 # When more than one entry matches a file, the last one counts. So the
 # entries go from the whole to the part.
@@ -16,6 +17,7 @@ path = [
     "components/quake/**",
     "tools/**",
     "README.md",
+    "CHANGELOG.md",
     "REUSE.toml",
     ".gitmodules",
     ".github/**",
@@ -77,14 +79,6 @@ path = "components/quake/esp32-quake/components/hid_ev/libusbhid/**"
 precedence = "override"
 SPDX-FileCopyrightText = "1999, 2001 Lennart Augustsson"
 SPDX-License-Identifier = "BSD-2-Clause"
-
-# USB HID host for mice and keyboards, from tanmatsu-lara. The sources carry
-# their own SPDX headers.
-[[annotations]]
-path = "components/badge_hid/**"
-precedence = "closest"
-SPDX-FileCopyrightText = "2025 Badge.Team"
-SPDX-License-Identifier = "MIT"
 
 # The build scaffolding comes from Nicolai Electronics' tanmatsu-template,
 # which is CC0-1.0.

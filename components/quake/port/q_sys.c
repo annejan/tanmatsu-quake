@@ -10,6 +10,7 @@
 // The engine first: its common.h makes false and true an enum, which
 // stdbool.h (in many of the headers below) must not have made macros yet.
 #include "quakedef.h"
+#include "quakegeneric.h"
 
 #include <errno.h>
 #include <stdarg.h>
@@ -19,8 +20,11 @@
 
 #include "esp_log.h"
 #include "esp_timer.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 
 #include "q_tanmatsu.h"
+#include "tpk_crashlog.h"
 
 static const char TAG[] = "q_sys";
 
@@ -148,7 +152,20 @@ char* Sys_ConsoleInput(void) {
 void Sys_Sleep(void) {
 }
 
+// The engine reads its keys in IN_Commands(), once a frame. But a question
+// with yes or no (SCR_ModalMessage()) runs no frames: it sets key_count below
+// 0, calls this until it has its answer, and hung here when this did nothing.
 void Sys_SendKeyEvents(void) {
+    if (key_count >= 0) {
+        return;
+    }
+    int down, key;
+    if (QG_GetKey(&down, &key)) {
+        Key_Event(key, down);
+    } else {
+        vTaskDelay(1);
+    }
+    tpk_crashlog_progress();
 }
 
 void Sys_HighFPPrecision(void) {

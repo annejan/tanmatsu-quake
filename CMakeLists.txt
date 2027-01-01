@@ -1,4 +1,6 @@
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.16)
+# tanmatsu-port-kit's components (the submodule port-kit/)
+set(EXTRA_COMPONENT_DIRS ${CMAKE_CURRENT_LIST_DIR}/port-kit/components)
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 # make build RELEASE=1: leave out the debugging aids (see the Makefile)
 if(Q_RELEASE)

@@ -28,9 +28,9 @@
 #include "esp_log.h"
 #include "esp_timer.h"
 
-#include "crashlog.h"
 #include "display.h"
 #include "q_tanmatsu.h"
+#include "tpk_crashlog.h"
 
 
 static const char TAG[] = "q_vid";
@@ -56,6 +56,10 @@ static int64_t stat_convert_us, stat_present_us;
 
 void q_vid_toggle_fps(void) {
     show_fps = !show_fps;
+}
+
+const uint16_t* q_vid_picture(void) {
+    return pictures[back ^ 1];
 }
 
 static void set_palette(const unsigned char* palette) {
@@ -191,7 +195,7 @@ void VID_Update(vrect_t* rects) {
     // picture is free to convert into next time.
     display_present_async(picture);
     back ^= 1;
-    crashlog_progress();
+    tpk_crashlog_progress();
 
     const int64_t now = esp_timer_get_time();
     fps_count++;

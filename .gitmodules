@@ -1,3 +1,6 @@
 [submodule "components/quake/esp32-quake"]
 	path = components/quake/esp32-quake
 	url = https://github.com/espressif/esp32-quake.git
+[submodule "port-kit"]
+	path = port-kit
+	url = https://github.com/annejan/tanmatsu-port-kit

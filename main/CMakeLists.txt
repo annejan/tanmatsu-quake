@@ -8,6 +8,9 @@ idf_component_register(
 		badge-bsp
 		pax-gfx
 		quake
+		tpk_audio
+		tpk_badge_hid
+		tpk_crashlog
 	INCLUDE_DIRS
 		"."
 )

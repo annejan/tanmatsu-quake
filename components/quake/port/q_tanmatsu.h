@@ -6,6 +6,9 @@
 
 #pragma once
 
+#include <stdbool.h>
+#include <stdint.h>
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -46,6 +49,12 @@ void q_tanmatsu_fatal(const char* message) __attribute__((noreturn));
 
 // The frame rate in a corner of the picture, on or off (Fn+F).
 void q_vid_toggle_fps(void);
+
+// The picture that went to the panel last, for a test run (autorun.c).
+const uint16_t* q_vid_picture(void);
+
+// Once a frame: the gamepad's changes, as Quake's keys (q_pad.c).
+void q_pad_frame(void (*key)(int key, bool down));
 
 // Stop taking the badge's input events, so that somebody else can read
 // them (the error screen).

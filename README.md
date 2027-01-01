@@ -9,9 +9,9 @@ The engine is Espressif's [esp32-quake](https://github.com/espressif/esp32-quake
 as an unchanged git submodule. This repository adds the badge's platform layer
 in `components/quake/port/`.
 
-Status: version 0.1.0 plays on a Tanmatsu, 26.8 fps in `timedemo demo1`.
-In the app repository through
-[pull request #252](https://github.com/Nicolai-Electronics/app-repository/pull/252).
+Status: version 0.1.0 plays on a Tanmatsu, 26.8 fps in `timedemo demo1`, and is
+in the badge's app repository. Version 0.2.0 adds the USB gamepad
+(`CHANGELOG.md`).
 
 ## Game data
 
@@ -38,24 +38,47 @@ tools/music.sh ~/.local/share/Steam/steamapps/common/Quake/rerelease/id1/music /
 The mission packs' music goes the same way into `hipnotic/music` and
 `rogue/music`.
 
-## Keys
+## Keys, gamepad and mouse
 
-| Key | In the game |
+A USB keyboard, a USB mouse and a USB gamepad in the USB-A port work, also
+when you plug them in during the game. Each part of the game works with the
+badge's keys alone and with the gamepad alone.
+
+| | Badge or USB keyboard | USB gamepad | USB mouse |
+|---|---|---|---|
+| Walk | Arrow up, down | Left stick | Right button forward |
+| Step aside | `,` and `.`, or right space (Alt) with an arrow | Left stick | |
+| Turn, look | Arrow left, right; Fn + up, down | Right stick | Move |
+| Centre the view | Fn + right (End) | R3 | |
+| Fire | Left space (Ctrl) | R2 | Left button |
+| Jump, swim up | Middle space | A or L2 | |
+| Swim down | `c` | B | |
+| Run | Shift | Push the stick to its end | |
+| Next weapon | `/` | R1 | |
+| Weapon before | | L1 | |
+| One weapon | `1` to `8` | X axe, up rocket launcher, down super nailgun, left super shotgun, right thunderbolt | |
+| Score | Tab | Back or Y | |
+| Menu | Esc | Start | |
+| In a menu: choose, change | Arrow keys | D-pad or left stick | |
+| In a menu: yes | Enter, `y` at a question | A | |
+| In a menu: back, no | Esc, `n` at a question | B | |
+| In a menu: clear a key | Backspace | X | |
+
+The gamepad's names are those of an Xbox pad: A is the lowest of the four
+buttons. Every key and button can be changed in **Options**, **Customize
+controls**; the game calls the pad's buttons JOY1 to JOY4 and AUX1 to AUX11
+there. Settings of version 0.1.0 stay as they are: the gamepad's buttons are
+added when a gamepad is there for the first time. **Invert mouse** is for the right stick too.
+
+Only on the badge:
+
+| Key | What |
 |---|---|
-| Arrow keys | Move and turn |
-| Left space | Fire (Ctrl) |
-| Middle space | Jump, swim up |
-| Right space | Strafe (Alt) |
-| Fn + up, down | Look up, down (Page Up, Page Down) |
-| Fn + right | Centre the view (End) |
 | Fn + F1 to F6 | F7 to F12 |
 | Fn + F | Frame rate on or off |
 | Backquote | Console |
-| Volume keys | Speaker volume |
+| Volume keys | Speaker volume; the game starts at the volume of the launcher |
 | Power button | Save the settings and go back to the launcher |
-
-A USB keyboard and a USB mouse in the USB-A port work too. Every key can be
-changed in Options, Customize controls.
 
 ## Building
 
@@ -66,7 +89,15 @@ make install DEVICE=tanmatsu         # upload over badgelink
 make run DEVICE=tanmatsu
 ```
 
-Get the submodule first: `git submodule update --init --recursive`.
+Get the submodules first: `git submodule update --init --recursive`. The app
+is built with ESP-IDF v6.1.1.
+
+After a crash, or when the game hangs for a minute, the next start writes
+`/quake/crash.txt` on the card. Please add it to a bug report.
+
+`tools/host/run.sh` builds the game for a PC and plays a script with a
+made-up gamepad; a debug build on the badge plays the same scripts from
+`/quake/autorun.txt`. `components/quake/port/autorun.h` has the commands.
 
 ## Licence
 

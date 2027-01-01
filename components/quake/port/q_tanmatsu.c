@@ -29,10 +29,10 @@
 #include "freertos/task.h"
 #include "sdkconfig.h"
 
-#include "crashlog.h"
+#include "autorun.h"
 #include "display.h"
 #include "sdlog.h"
-#include "usb_mouse.h"
+#include "tpk_crashlog.h"
 
 
 static const char TAG[] = "quake";
@@ -124,7 +124,7 @@ static void game_task(void* arg) {
     const int64_t start = esp_timer_get_time();
     QG_Create(argc, argv);
     ESP_LOGI(TAG, "Host_Init took %lld ms", (esp_timer_get_time() - start) / 1000);
-    crashlog_watch();
+    tpk_crashlog_watch();
 
     int64_t old_us = esp_timer_get_time();
     for (;;) {
@@ -154,7 +154,6 @@ void q_tanmatsu_start(const char* game, void (*show_error_function)(const char* 
     if (res != pdPASS) {
         q_tanmatsu_fatal("Not enough memory to start the game.");
     }
-    usb_mouse_start();
 #ifndef Q_RELEASE
     xTaskCreatePinnedToCore(heartbeat_task, "q-heartbeat", 3072, NULL, 2, NULL, 1);
 #endif
@@ -170,6 +169,7 @@ void q_tanmatsu_quit(void) {
         }
     }
     ESP_LOGI(TAG, "Quitting to the launcher");
+    autorun_done();
     // No sound while the launcher starts, and the last picture on the
     // panel before the restart.
     q_snd_stop();
@@ -201,7 +201,7 @@ void q_tanmatsu_fatal(const char* message) {
     if (show_error != NULL) {
         // show_error reads the BSP's queue and waits for a key itself. The
         // player may read for longer than the stall detector's 30 s.
-        crashlog_pause(true);
+        tpk_crashlog_pause(true);
         q_input_stop();
         show_error(message);
     }

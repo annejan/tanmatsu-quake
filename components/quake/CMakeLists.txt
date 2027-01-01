@@ -35,10 +35,10 @@ list(TRANSFORM engine_srcs PREPEND ${E}/)
 set(port_srcs
     port/audio.c
     port/cd_ogg.c
-    port/crashlog.c
     port/display.c
     port/q_cd.c
     port/q_input.c
+    port/q_pad.c
     port/q_snd.c
     port/q_sys.c
     port/q_tanmatsu.c
@@ -46,15 +46,18 @@ set(port_srcs
     port/sdlog.c
     port/stb_vorbis.c
     port/usb_mouse.c
+    port/usb_pad.c
 )
+if(NOT Q_RELEASE)
+    # Test runs from a script on the card, with a made-up gamepad
+    list(APPEND port_srcs port/autorun.c port/usb_pad_test.c)
+endif()
 
 idf_component_register(
     SRCS ${engine_srcs} ${port_srcs}
     INCLUDE_DIRS port
     PRIV_REQUIRES
         badge-bsp
-        badge_hid
-        bootloader_support
         esp_driver_i2s
         esp_driver_ppa
         esp_lcd
@@ -65,6 +68,8 @@ idf_component_register(
         fatfs
         freertos
         lwip
+        tpk_badge_hid
+        tpk_crashlog
     LDFRAGMENTS linker.lf
 )
 
@@ -91,7 +96,5 @@ set_source_files_properties(${engine_srcs} PROPERTIES COMPILE_OPTIONS
 # stb_vorbis is one large file of someone else's: no warnings either.
 set_source_files_properties(port/stb_vorbis.c PROPERTIES COMPILE_OPTIONS "-w")
 
-if(NOT Q_RELEASE)
-    # port/crashlog.c keeps the registers of a crash for the next run.
-    target_link_libraries(${COMPONENT_LIB} INTERFACE "-Wl,--wrap=esp_panic_handler")
-endif()
+# port/q_pad.c adds the gamepad's sticks to the player's move.
+target_link_libraries(${COMPONENT_LIB} INTERFACE "-Wl,--wrap=IN_Move")

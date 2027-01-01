@@ -24,7 +24,8 @@
 //
 // A USB keyboard in the USB-A port sends the same scancodes through the
 // same queue. A USB mouse (port/usb_mouse.c) gives the distance moved, the
-// buttons (MOUSE1 to MOUSE3) and the wheel (MWHEELUP, MWHEELDOWN).
+// buttons (MOUSE1 to MOUSE3) and the wheel (MWHEELUP, MWHEELDOWN). A USB
+// gamepad: port/q_pad.c.
 
 #include <stdbool.h>
 #include <stdint.h>
@@ -37,8 +38,10 @@
 #include "freertos/task.h"
 
 #include "audio.h"
+#include "autorun.h"
 #include "q_tanmatsu.h"
 #include "usb_mouse.h"
+#include "usb_pad.h"
 
 #include "quakegeneric.h"
 #include "quakekeys.h"
@@ -321,7 +324,9 @@ static void drain_task(void* arg) {
     (void)arg;
     bsp_input_event_t event;
     for (;;) {
-        if (xQueueReceive(bsp_queue, &event, portMAX_DELAY) != pdTRUE) {
+        // The gamepad too: a tap can be over before the next frame.
+        usb_pad_poll();
+        if (xQueueReceive(bsp_queue, &event, pdMS_TO_TICKS(10)) != pdTRUE) {
             continue;
         }
         bool wanted = false;
@@ -436,6 +441,8 @@ int QG_GetKey(int* down, int* key) {
     }
     if (pending_count == 0) {
         poll_mouse();
+        autorun_step();
+        q_pad_frame(push_key);
     }
     return pop_key(down, key) ? 1 : 0;
 }
@@ -448,6 +455,7 @@ void QG_GetMouseMove(int* x, int* y) {
     mouse_dy = 0;
 }
 
+// Only the engine's own joystick code asks for these: q_pad.c does without it.
 void QG_GetJoyAxes(float* axes) {
     for (int i = 0; i < QUAKEGENERIC_JOY_MAX_AXES; i++) {
         axes[i] = 0.0f;
