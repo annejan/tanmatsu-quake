@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 (1 January 2027)
+
+- With a Stadia controller each trigger does one thing only: R2 fires and L2 jumps. In 0.2.0 each of the two did both.
+
 ## 0.2.0 (1 January 2027)
 
 - A USB gamepad plays the whole game: the left stick walks, the right stick looks, R2 fires, and all menus and questions work with it. The
