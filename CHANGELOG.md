@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0
+## 0.2.0 (1 January 2027)
 
 - A USB gamepad plays the whole game: the left stick walks, the right stick looks, R2 fires, and all menus and questions work with it. The
   table is in `README.md`. Settings of 0.1.0 stay as they are, and the gamepad's buttons are added to them.

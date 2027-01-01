@@ -33,7 +33,7 @@ jobs:
         shell: bash
         run: |
           git config --global --add safe.directory '*'
-          # The release build: no log, crash report or other debugging aids.
+          # The release build: no log or other debugging aids.
           make build DEVICE=${{ matrix.device }} RELEASE=1 IDF_PATH="$IDF_PATH" IDF_SOURCE="$IDF_PATH/export.sh"
           cp build/${{ matrix.device }}-release/application.bin quake-${{ matrix.device }}.bin
       - uses: actions/upload-artifact@v7

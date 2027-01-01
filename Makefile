@@ -9,7 +9,7 @@ APP_REVISION ?= 2
 APP_DIR ?= /int/apps/$(APP_SLUG)
 
 # Build parameters
-# RELEASE=1: no log, crash report or other debugging aids (sdkconfigs/release
+# RELEASE=1: no log or other debugging aids (sdkconfigs/release
 # and Q_RELEASE in the code), in a build folder of its own.
 RELEASE ?= 0
 ifeq ($(RELEASE), 1)

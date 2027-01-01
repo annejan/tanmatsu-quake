@@ -11,7 +11,7 @@ in `components/quake/port/`.
 
 Status: version 0.1.0 plays on a Tanmatsu, 26.8 fps in `timedemo demo1`, and is
 in the badge's app repository. Version 0.2.0 adds the USB gamepad
-(`CHANGELOG.md`).
+(`CHANGELOG.md`); its author played it on the badge with a real one.
 
 ## Game data
 
